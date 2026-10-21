@@ -32,9 +32,9 @@ jobs:
         with:
           go-version-file: exporter/clickhouseexporter/go.mod
           cache: true
-      - name: Build sqltemplates subtree
+      - name: Build the clickhouseexporter module
         run: |
-          go build ./sqltemplates/... ./internal/sqltemplates/...
-      - name: Test sqltemplates subtree
+          go build ./...
+      - name: Test sqltemplates and the exporter internals that render it
         run: |
-          go test -count=1 ./sqltemplates/... ./internal/sqltemplates/...
+          go test -count=1 ./sqltemplates/... ./internal/...
