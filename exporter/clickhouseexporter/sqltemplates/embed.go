@@ -92,32 +92,57 @@ var ProfilesInsert string
 
 // METRICS
 
+// metricsSecondsTables renders the metrics CREATE TABLE templates once for
+// the exported Metrics*CreateTable variables, which keep the exporter's own
+// second-precision schema.
+var metricsSecondsTables = MetricsCreateTables(MetricsTimestampSeconds)
+
 //go:embed metrics_gauge_table.sql
-var MetricsGaugeCreateTable string
+var metricsGaugeTableTmpl string
+
+// MetricsGaugeCreateTable is the gauge table's CREATE TABLE template with
+// second-precision timestamps (see MetricsCreateTables).
+var MetricsGaugeCreateTable = metricsSecondsTables.Gauge
 
 //go:embed metrics_gauge_insert.sql
 var MetricsGaugeInsert string
 
 //go:embed metrics_exp_histogram_table.sql
-var MetricsExpHistogramCreateTable string
+var metricsExpHistogramTableTmpl string
+
+// MetricsExpHistogramCreateTable is the exp histogram table's CREATE TABLE template with
+// second-precision timestamps (see MetricsCreateTables).
+var MetricsExpHistogramCreateTable = metricsSecondsTables.ExpHistogram
 
 //go:embed metrics_exp_histogram_insert.sql
 var MetricsExpHistogramInsert string
 
 //go:embed metrics_histogram_table.sql
-var MetricsHistogramCreateTable string
+var metricsHistogramTableTmpl string
+
+// MetricsHistogramCreateTable is the histogram table's CREATE TABLE template with
+// second-precision timestamps (see MetricsCreateTables).
+var MetricsHistogramCreateTable = metricsSecondsTables.Histogram
 
 //go:embed metrics_histogram_insert.sql
 var MetricsHistogramInsert string
 
 //go:embed metrics_sum_table.sql
-var MetricsSumCreateTable string
+var metricsSumTableTmpl string
+
+// MetricsSumCreateTable is the sum table's CREATE TABLE template with
+// second-precision timestamps (see MetricsCreateTables).
+var MetricsSumCreateTable = metricsSecondsTables.Sum
 
 //go:embed metrics_sum_insert.sql
 var MetricsSumInsert string
 
 //go:embed metrics_summary_table.sql
-var MetricsSummaryCreateTable string
+var metricsSummaryTableTmpl string
+
+// MetricsSummaryCreateTable is the summary table's CREATE TABLE template with
+// second-precision timestamps (see MetricsCreateTables).
+var MetricsSummaryCreateTable = metricsSecondsTables.Summary
 
 //go:embed metrics_summary_insert.sql
 var MetricsSummaryInsert string

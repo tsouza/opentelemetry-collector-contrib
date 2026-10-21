@@ -11,15 +11,15 @@ CREATE TABLE IF NOT EXISTS "%s"."%s" %s (
     MetricDescription String CODEC(ZSTD(1)),
     MetricUnit String CODEC(ZSTD(1)),
     Attributes Map(LowCardinality(String), String) CODEC(ZSTD(1)),
-    StartTimeUnix DateTime CODEC(Delta, ZSTD(1)),
-    TimeUnix DateTime CODEC(Delta, ZSTD(1)),
+    StartTimeUnix {{.TimestampType}} CODEC(Delta, ZSTD(1)),
+    TimeUnix {{.TimestampType}} CODEC(Delta, ZSTD(1)),
     Count UInt64 CODEC(Delta, ZSTD(1)),
     Sum Float64 CODEC(ZSTD(1)),
     BucketCounts Array(UInt64) CODEC(ZSTD(1)),
     ExplicitBounds Array(Float64) CODEC(ZSTD(1)),
     Exemplars Nested (
                          FilteredAttributes Map(LowCardinality(String), String),
-    TimeUnix DateTime,
+    TimeUnix {{.TimestampType}},
     Value Float64,
     SpanId String,
     TraceId String
@@ -38,5 +38,5 @@ CREATE TABLE IF NOT EXISTS "%s"."%s" %s (
     ) ENGINE = %s
     %s
     PARTITION BY toDate(TimeUnix)
-    ORDER BY (MetricName, ServiceName, toStartOfHour(TimeUnix), cityHash64(Attributes), TimeUnix)
+    ORDER BY (MetricName, Attributes, ServiceName, {{.TimestampSortKey}})
     SETTINGS index_granularity=8192, ttl_only_drop_parts = 1
